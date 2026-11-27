@@ -6,7 +6,7 @@ Prototipo desarrollado para la **Chile Team1 Avalanche Hackathon** (27 de noviem
 
 | | |
 |---|---|
-| **Demo** | _URL de Vercel (pendiente)_ |
+| **Demo** | [trazalote-avalanche.vercel.app](https://trazalote-avalanche.vercel.app/) |
 | **Contrato** | [`0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed`](https://testnet.snowtrace.io/address/0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed) |
 | **Red** | Avalanche Fuji C-Chain (testnet) · Chain ID `43113` |
 
