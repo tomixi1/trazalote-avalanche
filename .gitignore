@@ -1,0 +1,28 @@
+# --- Secretos (NUNCA al repositorio) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+keystore*.json
+
+# --- Dependencias ---
+node_modules/
+
+# --- Hardhat ---
+contracts/artifacts/
+contracts/cache/
+contracts/types/
+contracts/coverage/
+contracts/ignition/deployments/chain-31337/
+
+# --- Next.js ---
+web/.next/
+web/out/
+web/next-env.d.ts
+.vercel
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+*.log
