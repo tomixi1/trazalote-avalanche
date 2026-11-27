@@ -1,6 +1,6 @@
 # TrazaLote — Trazabilidad de lotes en Avalanche
 
-Registro inmutable de las etapas de un lote de exportación (**Producción → Transporte → Recepción**) en un smart contract desplegado en **Avalanche Fuji C-Chain**. Cualquier cliente, aduana o auditor puede verificar el historial completo sin wallet, sin pedir acceso y sin depender de un sistema central.
+Registro inmutable de las etapas de un lote de exportación (**Producción → Transporte → Recepción**) en un smart contract desplegado en **Avalanche Fuji C-Chain**. Cualquier cliente, aduana o auditor puede comprobar que el historial **no fue alterado**, sin wallet y sin pedir acceso al sistema de ninguna empresa: en la demo o directamente en Snowtrace, donde el código del contrato está verificado.
 
 Prototipo desarrollado para la **Chile Team1 Avalanche Hackathon** (27 de noviembre de 2026), curso IN3863 Aplicaciones de Blockchain y Criptomonedas, Universidad de Chile.
 
@@ -8,6 +8,7 @@ Prototipo desarrollado para la **Chile Team1 Avalanche Hackathon** (27 de noviem
 |---|---|
 | **Demo** | [trazalote-avalanche.vercel.app](https://trazalote-avalanche.vercel.app/) |
 | **Contrato** | [`0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed`](https://testnet.snowtrace.io/address/0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed) |
+| **Código verificado** | [Ver fuente y leer el contrato en Snowtrace](https://testnet.snowtrace.io/address/0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed#code) |
 | **Red** | Avalanche Fuji C-Chain (testnet) · Chain ID `43113` |
 
 ## El problema
@@ -28,7 +29,9 @@ Un contrato que funciona como un **libro de actas público**:
 - Cada etapa queda registrada con **fecha, nota y firma** del responsable.
 - El contrato **garantiza el orden**: no se puede saltar, repetir ni retroceder etapas.
 - **Nadie puede borrar ni modificar** una anotación, ni siquiera quien la escribió.
-- La consulta es **pública y gratuita**.
+- La consulta es **pública y gratuita**, y no depende de nuestra web: el código está verificado en Snowtrace, donde cualquiera puede leer `getLote` y `getHistorial` en la pestaña *Read Contract*.
+
+No reemplaza el ERP de cada empresa: es un **registro compartido que ninguna de ellas controla ni puede editar**.
 
 ### Funciones del contrato
 
@@ -51,6 +54,8 @@ Eventos: `LoteCreado` y `EtapaActualizada`, visibles en Snowtrace.
 ### Limitaciones conocidas
 
 - La blockchain garantiza que el registro **no se alteró**, no que el dato sea **verdadero** (problema del oráculo). Un siguiente paso es alimentar etapas desde sensores IoT, como la temperatura del contenedor.
+- La firma identifica una **wallet**, no una empresa: aún no hay un registro que vincule cada wallet con una exportadora verificada.
+- Es un prototipo en **testnet** (Fuji); un uso real requiere desplegar en la red principal de Avalanche.
 - El responsable es fijo: aún no existe el traspaso de custodia entre actores (productor → transportista → importador).
 - Todo lo registrado es público: no se deben anotar datos confidenciales.
 - La fecha corresponde al momento del registro, no al del hecho físico.
