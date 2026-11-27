@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-087879638766817619178b380cf9289dfe405e2d",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.23.0"
+  },
+  "userSourceNameMap": {
+    "contracts/Trazabilidad.sol": "project/contracts/Trazabilidad.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Trazabilidad.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\n/// @title Trazabilidad de lotes\n/// @notice Un responsable crea un lote y registra sus etapas en orden\n///         (Produccion -> Transporte -> Recepcion). Cualquiera puede consultar\n///         el historial, y nadie puede borrarlo ni modificarlo.\ncontract Trazabilidad {\n    // ------------------------------------------------------------------\n    // Tipos de datos\n    // ------------------------------------------------------------------\n\n    /// Etapas posibles de un lote. \"Ninguna\" (0) significa \"el lote no existe\".\n    enum Etapa {\n        Ninguna,\n        Produccion,\n        Transporte,\n        Recepcion\n    }\n\n    /// Ficha de un lote.\n    struct Lote {\n        uint256 id;\n        string descripcion;\n        address responsable;\n        Etapa etapaActual;\n        uint256 creadoEn;\n    }\n\n    /// Una anotacion del historial (una fila del \"libro de registro\").\n    struct Registro {\n        Etapa etapa;\n        string nota;\n        address autor;\n        uint256 fecha;\n    }\n\n    // ------------------------------------------------------------------\n    // Datos guardados en la blockchain\n    // ------------------------------------------------------------------\n\n    /// Cantidad de lotes creados. Los IDs van de 1 a totalLotes.\n    uint256 public totalLotes;\n\n    mapping(uint256 => Lote) private lotes;\n    mapping(uint256 => Registro[]) private historial;\n\n    // ------------------------------------------------------------------\n    // Eventos (avisos publicos que quedan en Snowtrace)\n    // ------------------------------------------------------------------\n\n    event LoteCreado(uint256 indexed id, address indexed responsable, string descripcion);\n    event EtapaActualizada(uint256 indexed id, Etapa etapa, address indexed autor, string nota);\n\n    // ------------------------------------------------------------------\n    // Errores (motivos de rechazo)\n    // ------------------------------------------------------------------\n\n    error DescripcionVacia();\n    error LoteNoExiste(uint256 id);\n    error NoEsResponsable(uint256 id, address quienIntenta);\n    error EtapaInvalida(Etapa actual, Etapa solicitada);\n\n    // ------------------------------------------------------------------\n    // Funciones que escriben (cuestan gas, requieren firma)\n    // ------------------------------------------------------------------\n\n    /// @notice Crea un lote nuevo. Queda en etapa Produccion y quien lo crea\n    ///         pasa a ser su responsable.\n    /// @return id El numero asignado al lote.\n    function crearLote(string calldata descripcion) external returns (uint256 id) {\n        if (bytes(descripcion).length == 0) revert DescripcionVacia();\n\n        id = ++totalLotes;\n        lotes[id] = Lote({\n            id: id,\n            descripcion: descripcion,\n            responsable: msg.sender,\n            etapaActual: Etapa.Produccion,\n            creadoEn: block.timestamp\n        });\n        historial[id].push(Registro(Etapa.Produccion, descripcion, msg.sender, block.timestamp));\n\n        emit LoteCreado(id, msg.sender, descripcion);\n        emit EtapaActualizada(id, Etapa.Produccion, msg.sender, descripcion);\n    }\n\n    /// @notice Avanza el lote a la etapa siguiente. Solo el responsable puede\n    ///         hacerlo y no se puede saltar ni retroceder etapas.\n    function actualizarEtapa(uint256 id, Etapa nuevaEtapa, string calldata nota) external {\n        Lote storage lote = lotes[id];\n        if (lote.etapaActual == Etapa.Ninguna) revert LoteNoExiste(id);\n        if (msg.sender != lote.responsable) revert NoEsResponsable(id, msg.sender);\n        if (uint8(nuevaEtapa) != uint8(lote.etapaActual) + 1) {\n            revert EtapaInvalida(lote.etapaActual, nuevaEtapa);\n        }\n\n        lote.etapaActual = nuevaEtapa;\n        historial[id].push(Registro(nuevaEtapa, nota, msg.sender, block.timestamp));\n\n        emit EtapaActualizada(id, nuevaEtapa, msg.sender, nota);\n    }\n\n    // ------------------------------------------------------------------\n    // Funciones de consulta (gratis, cualquiera puede llamarlas)\n    // ------------------------------------------------------------------\n\n    /// @notice Devuelve la ficha del lote.\n    function getLote(uint256 id) external view returns (Lote memory) {\n        if (lotes[id].etapaActual == Etapa.Ninguna) revert LoteNoExiste(id);\n        return lotes[id];\n    }\n\n    /// @notice Devuelve todas las anotaciones del lote, en orden.\n    function getHistorial(uint256 id) external view returns (Registro[] memory) {\n        if (lotes[id].etapaActual == Etapa.Ninguna) revert LoteNoExiste(id);\n        return historial[id];\n    }\n}\n"
+      }
+    }
+  }
+}
