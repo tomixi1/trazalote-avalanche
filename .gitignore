@@ -26,3 +26,7 @@ web/next-env.d.ts
 .DS_Store
 Thumbs.db
 *.log
+
+# --- Notas internas del equipo (no se publican) ---
+CONTEXTO.md
+GUIA.md
