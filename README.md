@@ -7,6 +7,7 @@ Prototipo desarrollado para la **Chile Team1 Avalanche Hackathon** (27 de noviem
 | | |
 |---|---|
 | **Demo** | [trazalote-avalanche.vercel.app](https://trazalote-avalanche.vercel.app/) |
+| **Video (90 s)** | [youtu.be/KI7Hal78bkE](https://youtu.be/KI7Hal78bkE) |
 | **Contrato** | [`0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed`](https://testnet.snowtrace.io/address/0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed) |
 | **Código verificado** | [Ver fuente y leer el contrato en Snowtrace](https://testnet.snowtrace.io/address/0x00256066e99fd8978c58Ccb0b990fCc22d3f65Ed#code) |
 | **Red** | Avalanche Fuji C-Chain (testnet) · Chain ID `43113` |
@@ -50,6 +51,9 @@ Eventos: `LoteCreado` y `EtapaActualizada`, visibles en Snowtrace.
 |---|---|
 | Lote #1 creado (cerezas Lapins, Curicó) | [`0x0270e37d…21b7e`](https://testnet.snowtrace.io/tx/0x0270e37dd4259c61db44eb3dfd7f03ef53485f2927df669494a69342a0921b7e) |
 | Lote #1 → Transporte (salida a Puerto San Antonio) | [`0x5d2bd147…a34da`](https://testnet.snowtrace.io/tx/0x5d2bd147b03c5492c5240b6e328fc4d7ec28efe1628d8d456ec98b3dd5ea34da) |
+| Lote #1 → Recepción (Shanghái, cadena de frío OK) | [`0xfdb56b40…61d13`](https://testnet.snowtrace.io/tx/0xfdb56b404e1ada81d03794f6ee9e7de4a11604f7d4c90c04ebe62117f6e61d13) |
+| Lote #2 → Transporte | [`0xf98a2cc4…8a199`](https://testnet.snowtrace.io/tx/0xf98a2cc43cd6ac0c3d4c516a214cb47550cd527c53d38846b289abbf0768a199) |
+| Lote #2 → Recepción | [`0x6c657e22…4a9c70`](https://testnet.snowtrace.io/tx/0x6c657e22f5b2e92fc76256fae94801dec3ac2ce22d873947ec13c2120f4a9c70) |
 
 ### Limitaciones conocidas
 
